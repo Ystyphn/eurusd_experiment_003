@@ -123,22 +123,45 @@ flowchart TD
 
     start(("Start"))
     step1["Receive candles dataframe and signals dataframe"]
+    init_df["Initialize outcomes_df"]
     step2["For every index in both signals and candles"]
     step3["Initialize current candle and signal based on index"]
     
     subgraph TradeEvaluationLoop
-        %% If No, jump back to step 3, else jump to step 4
+        %% If No, jump back to step 3, else jump to step 5
         step4@{shape: diamond, label: "Is signals at index trade?"}
         step5["Generate entries for the current candle"]
         step6["Initialize trade window"]
         step7["Identify trend type"]
         step6["Run the evaluation"]
+        step8["Store result in the outcomes_df"]
 
-        %% If No, jump to step 8, else jump back to step 4
-        step7@{shape: diamond, label: "Has next index"}
+        %% If No, jump to step 10, else jump back to step 4
+        step9@{shape: diamond, label: "Has next index"}
     end
 
+    step10["Return outcomes_df"]
+
     finish(("Finish"))
+
+    start --> step1
+    step1 --> init_df
+    init_df --> step2
+    step2 --> step3
+    step3 --> step4
+
+    step4 -->|Yes| step5
+    step4 -->|No| step3
+
+    step5 --> step6
+    step6 --> step7
+    step7 --> step8
+    step8 --> step9
+    step9 -->|Yes| step4 
+    step9 -->|No| step10
+
+    step10 --> step11
+    step11 --> finish
 ```
 
 
@@ -146,6 +169,17 @@ YOU'RE CREATING ParameterOptimizer.evaluate_signals. Also, before proceeding to 
 config to look like.
 
 ## TOML Config format
-```mermaid
+```toml
+[strategy_parameter]
+strategy_name = "SMACrossover"
+version = 0
+fast_sma = "1-50"
+slow_sma = "1-150"
+atr = "1-30"
+atr_log_lag = "1-24"
 
+[entry_parameter]
+atr_offset = 0.0002
+reward_mul = 2.0
+optim_direction = "BIDRECTIONAL" # Can be BULLISH, or BEARISH. 
 ```
