@@ -1,0 +1,3 @@
+[submodule "fx_extern"]
+	path = fx_extern
+	url = https://github.com/Ystyphn/fx_extern.git
