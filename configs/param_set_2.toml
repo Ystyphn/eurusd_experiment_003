@@ -1,0 +1,20 @@
+datapath = "data/eurusd_15-09302026-2Months.csv"
+strategy_name = "SMACrossover"
+version =     0
+
+[strategy_parameter]
+fast_sma_list =    "15-20"
+slow_sma_list =    "30-50"
+atr_list =         "1-14"
+atr_log_lag_list = "1-2"
+
+[entry_parameter]
+atr_offset =        0.0002
+reward_mul =        2.25
+trade_duration =    24
+
+[reporting_parameters]
+save_results =      true # Whether or not to save in the disk.
+top_n =             10 # Meaning the number of parameter sets that are required
+winrate_threshold = 20 # Anything below this would be ignored.
+filename =          "data/third_quarter_smaV0.csv"
